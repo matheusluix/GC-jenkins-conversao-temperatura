@@ -1,0 +1,12 @@
+services:
+  build:
+    image: maven:3.9-eclipse-temurin-17
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - m2cache:/root/.m2
+    command: mvn -B clean compile
+
+volumes:
+  m2cache:
+    name: conversor-m2cache
